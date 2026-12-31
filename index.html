@@ -14,18 +14,23 @@
 
     <meta
         name="description"
-        content="Welcome to Dino's Home. Explore Mumbai Rider, HeartMuze and discover more about AyushWas20."
+        content="Welcome to Dino's Home. Discover Mumbai Rider, HeartMuze and meet Monster Dino."
     >
 
     <!-- WEBSITE STYLING -->
 
-    <link rel="stylesheet" href="style.css">
+    <link
+        rel="stylesheet"
+        href="assets/style.css"
+    >
 
 </head>
 
 <body>
 
-    <!-- MAIN WEBSITE -->
+    <!-- ====================================
+         MAIN WEBSITE
+    ===================================== -->
 
     <main>
 
@@ -35,6 +40,7 @@
             class="art"
             viewBox="0 0 1400 850"
             preserveAspectRatio="none"
+            aria-hidden="true"
         >
 
             <defs>
@@ -92,21 +98,24 @@
 
         </svg>
 
-        <!-- WEBSITE HEADER -->
+
+        <!-- ====================================
+             HEADER
+        ===================================== -->
 
         <header>
 
             <span>
 
-                <!-- AYUSH LOGO -->
+                <!-- WEBSITE LOGO -->
 
                 <svg
                     viewBox="0 0 13 10"
                     style="
-                    width:38px;
-                    height:32px;
-                    stroke:none;
-                    fill:currentColor;
+                        width:38px;
+                        height:32px;
+                        stroke:none;
+                        fill:currentColor;
                     "
                 >
 
@@ -128,7 +137,8 @@
 
             </span>
 
-            <!-- SOUND BUTTON -->
+
+            <!-- SOUND ON/OFF BUTTON -->
 
             <button
                 id="sound"
@@ -139,12 +149,21 @@
                 <svg viewBox="0 0 24 24">
 
                     <path
-                        d="M3 9h4l6-5v16l-6-5H3Z"
+                        d="
+                        M3 9h4
+                        l6-5
+                        v16
+                        l-6-5
+                        H3Z
+                        "
                     />
 
                     <path
                         id="waves"
-                        d="M17 10l5 5m0-5-5 5"
+                        d="
+                        M17 10l5 5
+                        m0-5-5 5
+                        "
                     />
 
                 </svg>
@@ -153,7 +172,10 @@
 
         </header>
 
-        <!-- HOME PAGE -->
+
+        <!-- ====================================
+             HOME PAGE
+        ===================================== -->
 
         <section>
 
@@ -167,26 +189,101 @@
 
             </h1>
 
-            <!--
-                MENU BUTTONS ARE CREATED
-                AUTOMATICALLY BY arcade.js
 
-                1. About Me
-                2. Mumbai Rider
-                3. HeartMuze
-            -->
+            <!-- MAIN MENU -->
 
-            <nav></nav>
+            <nav aria-label="Main menu">
+
+
+                <!-- ABOUT ME BUTTON -->
+
+                <button id="about">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path
+                            d="
+                            M22 12
+                            a10 10 0 1 1-20 0
+                            10 10 0 1 1 20 0
+                            M12 11v6
+                            m0-10v.2
+                            "
+                        />
+
+                    </svg>
+
+                    About Me
+
+                </button>
+
+
+                <!-- MUMBAI RIDER BUTTON -->
+
+                <button id="rider">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path
+                            d="
+                            M9 6h6
+                            q5-3 6 4
+                            l1 7
+                            q0 5-6-1
+                            H8
+                            q-6 6-6 1
+                            l1-7
+                            q1-7 6-4Z
+                            M6 11h4
+                            m-2-2v4
+                            m7-1h.2
+                            m2-2h.2
+                            "
+                        />
+
+                    </svg>
+
+                    Mumbai Rider
+
+                </button>
+
+
+                <!-- HEARTMUZE BUTTON -->
+
+                <button id="heart">
+
+                    <!-- ORIGINAL HEARTMUZE LOGO -->
+
+                    <img
+                        src="assets/heart.png"
+                        alt=""
+                    >
+
+                    HeartMuze
+
+                </button>
+
+
+            </nav>
 
         </section>
 
-        <!-- 3D MONSTER DINO -->
+
+        <!-- ====================================
+             3D MONSTER DINO
+        ===================================== -->
 
         <div id="stage"></div>
 
-        <!-- ABOUT ME PAGE -->
+
+        <!-- ====================================
+             ABOUT ME PAGE
+        ===================================== -->
 
         <div id="story">
+
+
+            <!-- BACK BUTTON -->
 
             <button id="back">
 
@@ -194,13 +291,15 @@
 
             </button>
 
+
             <h2>
 
                 About Me
 
             </h2>
 
-            <!-- LANGUAGE SELECTOR -->
+
+            <!-- LANGUAGE SELECTION -->
 
             <div id="languages">
 
@@ -218,195 +317,143 @@
 
             </div>
 
-            <!-- MONSTER MOVES HERE -->
+
+            <!-- MONSTER CENTER POSITION -->
 
             <div id="spot"></div>
 
-            <!-- VOICEOVER STATUS -->
+
+            <!-- VOICEOVER INSTRUCTIONS -->
 
             <div
                 id="hint"
                 role="status"
             ></div>
 
-            <!-- ABOUT ME TEXT -->
+
+            <!-- ABOUT ME STORY -->
 
             <article></article>
+
 
         </div>
 
     </main>
 
-    <!-- ====================================
-         HEARTMUZE PAYMENT POPUP
-    ===================================== -->
-
-    <dialog aria-labelledby="hmTitle">
-
-        <!-- CLOSE BUTTON -->
-
-        <button
-            aria-label="Close"
-            onclick="this.parentElement.close()"
-        >
-
-            ×
-
-        </button>
-
-        <!-- ORIGINAL HEARTMUZE LOGO -->
-
-        <img
-            class="cover"
-            id="heartIcon"
-            src="heart.png"
-            alt=""
-        >
-
-        <h2 id="hmTitle">
-
-            HeartMuze
-
-        </h2>
-
-        ₹200 · Android APK
-
-        <!-- PAYMENT STATUS -->
-
-        <p
-            style="clear:both"
-            id="paymentStatus"
-            role="status"
-        >
-
-            Checking availability…
-
-        </p>
-
-        <!-- PAYMENT METHODS -->
-
-        <fieldset id="pay" disabled>
-
-            <legend>
-
-                Choose a UPI app · ₹200
-
-            </legend>
-
-            <!-- FAMPAY -->
-
-            <button data-app="fam">
-
-                <b>F</b>
-
-                FamPay / FamApp
-
-            </button>
-
-            <!-- PAYTM -->
-
-            <button data-app="paytm">
-
-                <b>Pay</b>
-
-                Paytm
-
-            </button>
-
-            <!-- GOOGLE PAY -->
-
-            <button data-app="gpay">
-
-                <b>G</b>
-
-                Google Pay
-
-            </button>
-
-        </fieldset>
-
-        <!-- PAYMENT INSTRUCTIONS -->
-
-        <small id="upiNote">
-
-            Approve ₹200 in your UPI app.
-            On desktop, scan the checkout
-            QR with your chosen app.
-
-        </small>
-
-        <!-- RECHECK PAYMENT -->
-
-        <button
-            class="action sub"
-            style="margin-top:12px"
-            id="check"
-            hidden
-        >
-
-            Recheck payment
-
-        </button>
-
-        <!-- VERIFIED DOWNLOAD BUTTON -->
-
-        <a
-            class="action"
-            id="download"
-            hidden
-        >
-
-            Download HeartMuze ↓
-
-        </a>
-
-        <!-- CUSTOMER SUPPORT -->
-
-        <small>
-
-            Already paid?
-
-            Recheck here in the same browser.
-
-            For help, email
-
-            <a href="mailto:officialayushwas20yt@gmail.com">
-
-                officialayushwas20yt@gmail.com
-
-            </a>
-
-            with your payment ID.
-
-        </small>
-
-    </dialog>
 
     <!-- ====================================
-         THREE.JS 3D ENGINE
+         THREE.JS 3D LIBRARY
     ===================================== -->
 
-    <script src="three.min.js"></script>
+    <script src="assets/three.min.js"></script>
+
 
     <!-- ====================================
-         COMPLETE WEBSITE JAVASCRIPT
+         HINDI AND ENGLISH VOICEOVER
 
-         Includes:
-
-         3D Monster Dino
-         Cursor Tracking
-         Angry Expressions
-         Blinking Animation
-         Hindi Voiceover
-         English Voiceover
-         Lip Sync
-         Mumbai Rider Google Drive
-         Razorpay Checkout
-         Automatic Payment Verification
-         HeartMuze Download
+         Original MP3 recordings
+         About Me script
+         Lip sync timing data
     ===================================== -->
 
-    <script src="arcade.js"></script>
+    <script src="assets/voices.js"></script>
+
+
+    <!-- ====================================
+         MONSTER DINO ENGINE
+
+         3D body
+         Golden horns
+         Cursor tracking
+         Eye movement
+         Angry expressions
+         Blinking animation
+         Breathing animation
+         Lip sync
+         Voice playback
+         Sound effects
+    ===================================== -->
+
+    <script src="assets/dino.js"></script>
+
+
+    <!-- ====================================
+         WEBSITE BUTTON FUNCTIONS
+    ===================================== -->
+
+    <script>
+
+        // ABOUT ME BUTTON
+
+        document.getElementById("about")
+        .onclick = function(){
+
+            openStory();
+
+        };
+
+
+        // MUMBAI RIDER DOWNLOAD
+
+        document.getElementById("rider")
+        .onclick = function(){
+
+            window.location.href =
+            "https://drive.google.com/file/d/1RcBOI88fO53tXpNLvFTWPyDcj4TX9bVc/view?usp=sharing";
+
+        };
+
+
+        // HEARTMUZE ITCH.IO PURCHASE PAGE
+
+        document.getElementById("heart")
+        .onclick = function(){
+
+            window.location.href =
+            "https://ayushwas20.itch.io/heartmuze";
+
+        };
+
+
+        // BUTTON HOVER SOUND
+
+        document.querySelectorAll("nav button")
+        .forEach(function(button){
+
+            button.onpointerenter = function(){
+
+                beep();
+
+            };
+
+
+            // ADD ARROW ICON TO BUTTONS
+
+            button.insertAdjacentHTML(
+
+                "beforeend",
+
+                `<svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        d="
+                        M3 12h17
+                        m-7-7
+                        7 7
+                        -7 7
+                        "
+                    />
+
+                </svg>`
+
+            );
+
+        });
+
+    </script>
 
 </body>
 
