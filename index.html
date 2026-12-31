@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dino's Home | AyushWas20</title>
+
+    <meta
+        name="description"
+        content="Welcome to Dino's Home. Explore Mumbai Rider, HeartMuze and discover more about AyushWas20."
+    >
+
+    <!-- WEBSITE STYLING -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- MAIN WEBSITE -->
+
+    <main>
+
+        <!-- BACKGROUND DECORATIONS -->
+
+        <svg
+            class="art"
+            viewBox="0 0 1400 850"
+            preserveAspectRatio="none"
+        >
+
+            <defs>
+
+                <path
+                    id="s"
+                    d="
+                    M0 -30
+                    Q4 -4 23 0
+                    Q4 4 0 30
+                    Q-4 4 -23 0
+                    Q-4 -4 0 -30Z
+                    "
+                />
+
+            </defs>
+
+            <use
+                href="#s"
+                x="757"
+                y="182"
+            />
+
+            <use
+                href="#s"
+                transform="translate(797 142) scale(.53)"
+                fill="currentColor"
+            />
+
+            <use
+                href="#s"
+                transform="translate(71 552) scale(.63)"
+            />
+
+            <use
+                href="#s"
+                transform="translate(1280 703) scale(.7)"
+                fill="currentColor"
+            />
+
+            <path
+                d="
+                M81 226l29 15
+                m-8-47 23 30
+                m-55 35 31 1
+                M655 638
+                l31 -30
+                -6 30
+                28 -9
+                -38 52
+                5 -36Z
+                "
+                stroke-width="6"
+            />
+
+        </svg>
+
+        <!-- WEBSITE HEADER -->
+
+        <header>
+
+            <span>
+
+                <!-- AYUSH LOGO -->
+
+                <svg
+                    viewBox="0 0 13 10"
+                    style="
+                    width:38px;
+                    height:32px;
+                    stroke:none;
+                    fill:currentColor;
+                    "
+                >
+
+                    <path
+                        fill-rule="evenodd"
+                        d="
+                        M1 0h1v1h1v1h7V1h1V0h1v3
+                        h-1v1h2v4h-2V6h-1v3h2v1
+                        H9V8H4v2H1V9h2V6H2v2H0V4
+                        h2V3H1z
+                        m2 4v2h2V4z
+                        m5 0v2h2V4z
+                        "
+                    />
+
+                </svg>
+
+                AyushWas20
+
+            </span>
+
+            <!-- SOUND BUTTON -->
+
+            <button
+                id="sound"
+                aria-label="Sound effects"
+                aria-pressed="false"
+            >
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M3 9h4l6-5v16l-6-5H3Z"
+                    />
+
+                    <path
+                        id="waves"
+                        d="M17 10l5 5m0-5-5 5"
+                    />
+
+                </svg>
+
+            </button>
+
+        </header>
+
+        <!-- HOME PAGE -->
+
+        <section>
+
+            <h1>
+
+                Dino's
+
+                <br>
+
+                Home
+
+            </h1>
+
+            <!--
+                MENU BUTTONS ARE CREATED
+                AUTOMATICALLY BY arcade.js
+
+                1. About Me
+                2. Mumbai Rider
+                3. HeartMuze
+            -->
+
+            <nav></nav>
+
+        </section>
+
+        <!-- 3D MONSTER DINO -->
+
+        <div id="stage"></div>
+
+        <!-- ABOUT ME PAGE -->
+
+        <div id="story">
+
+            <button id="back">
+
+                ← Back
+
+            </button>
+
+            <h2>
+
+                About Me
+
+            </h2>
+
+            <!-- LANGUAGE SELECTOR -->
+
+            <div id="languages">
+
+                <button lang="hi">
+
+                    हिंदी
+
+                </button>
+
+                <button lang="en">
+
+                    English
+
+                </button>
+
+            </div>
+
+            <!-- MONSTER MOVES HERE -->
+
+            <div id="spot"></div>
+
+            <!-- VOICEOVER STATUS -->
+
+            <div
+                id="hint"
+                role="status"
+            ></div>
+
+            <!-- ABOUT ME TEXT -->
+
+            <article></article>
+
+        </div>
+
+    </main>
+
+    <!-- ====================================
+         HEARTMUZE PAYMENT POPUP
+    ===================================== -->
+
+    <dialog aria-labelledby="hmTitle">
+
+        <!-- CLOSE BUTTON -->
+
+        <button
+            aria-label="Close"
+            onclick="this.parentElement.close()"
+        >
+
+            ×
+
+        </button>
+
+        <!-- ORIGINAL HEARTMUZE LOGO -->
+
+        <img
+            class="cover"
+            id="heartIcon"
+            src="heart.png"
+            alt=""
+        >
+
+        <h2 id="hmTitle">
+
+            HeartMuze
+
+        </h2>
+
+        ₹200 · Android APK
+
+        <!-- PAYMENT STATUS -->
+
+        <p
+            style="clear:both"
+            id="paymentStatus"
+            role="status"
+        >
+
+            Checking availability…
+
+        </p>
+
+        <!-- PAYMENT METHODS -->
+
+        <fieldset id="pay" disabled>
+
+            <legend>
+
+                Choose a UPI app · ₹200
+
+            </legend>
+
+            <!-- FAMPAY -->
+
+            <button data-app="fam">
+
+                <b>F</b>
+
+                FamPay / FamApp
+
+            </button>
+
+            <!-- PAYTM -->
+
+            <button data-app="paytm">
+
+                <b>Pay</b>
+
+                Paytm
+
+            </button>
+
+            <!-- GOOGLE PAY -->
+
+            <button data-app="gpay">
+
+                <b>G</b>
+
+                Google Pay
+
+            </button>
+
+        </fieldset>
+
+        <!-- PAYMENT INSTRUCTIONS -->
+
+        <small id="upiNote">
+
+            Approve ₹200 in your UPI app.
+            On desktop, scan the checkout
+            QR with your chosen app.
+
+        </small>
+
+        <!-- RECHECK PAYMENT -->
+
+        <button
+            class="action sub"
+            style="margin-top:12px"
+            id="check"
+            hidden
+        >
+
+            Recheck payment
+
+        </button>
+
+        <!-- VERIFIED DOWNLOAD BUTTON -->
+
+        <a
+            class="action"
+            id="download"
+            hidden
+        >
+
+            Download HeartMuze ↓
+
+        </a>
+
+        <!-- CUSTOMER SUPPORT -->
+
+        <small>
+
+            Already paid?
+
+            Recheck here in the same browser.
+
+            For help, email
+
+            <a href="mailto:officialayushwas20yt@gmail.com">
+
+                officialayushwas20yt@gmail.com
+
+            </a>
+
+            with your payment ID.
+
+        </small>
+
+    </dialog>
+
+    <!-- ====================================
+         THREE.JS 3D ENGINE
+    ===================================== -->
+
+    <script src="three.min.js"></script>
+
+    <!-- ====================================
+         COMPLETE WEBSITE JAVASCRIPT
+
+         Includes:
+
+         3D Monster Dino
+         Cursor Tracking
+         Angry Expressions
+         Blinking Animation
+         Hindi Voiceover
+         English Voiceover
+         Lip Sync
+         Mumbai Rider Google Drive
+         Razorpay Checkout
+         Automatic Payment Verification
+         HeartMuze Download
+    ===================================== -->
+
+    <script src="arcade.js"></script>
+
+</body>
+
+</html>
