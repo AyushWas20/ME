@@ -1,0 +1,1 @@
+{"name":"heartmuze-arcade","private":true,"scripts":{"start":"node server.mjs","test":"node test.mjs"},"engines":{"node":"22.x"}}

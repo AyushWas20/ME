@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: heartmuze-arcade
+    runtime: node
+    buildCommand: node test.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /api/config
+    envVars:
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: HEARTMUZE_URL
+        sync: false
