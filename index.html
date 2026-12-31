@@ -3,457 +3,3134 @@
 
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-    <title>Dino's Home | AyushWas20</title>
+<title>Dino's Home | AyushWas20</title>
 
-    <meta
-        name="description"
-        content="Welcome to Dino's Home. Discover Mumbai Rider, HeartMuze and meet Monster Dino."
-    >
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 
-    <!-- WEBSITE STYLING -->
+<style>
 
-    <link
-        rel="stylesheet"
-        href="assets/style.css"
-    >
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --red:#f42538;
+    --cream:#fff4d7;
+    --dark:#321224;
+    --yellow:#ffda54;
+}
+
+body{
+    font-family:'Fredoka',Arial,sans-serif;
+    min-height:100vh;
+    background:
+    radial-gradient(
+        circle at 65% 40%,
+        #ff7158 0%,
+        #fa2938 48%,
+        #bc001c 100%
+    );
+    color:var(--cream);
+    overflow-x:hidden;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+    -webkit-tap-highlight-color:transparent;
+    transition:all .3s ease;
+}
+
+button:focus-visible{
+    outline:4px solid #ffdc53;
+    outline-offset:6px;
+}
+
+[hidden]{
+    display:none!important;
+}
+
+::selection{
+    background:#ffda54;
+    color:#321224;
+}
+
+/* BACKGROUND DOTS */
+
+.background{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+    radial-gradient(
+        rgba(100,0,0,.18) 1.6px,
+        transparent 1.6px
+    );
+    background-size:15px 15px;
+    mask-image:
+    linear-gradient(
+        135deg,
+        black,
+        transparent 35%,
+        transparent 70%,
+        black
+    );
+}
+
+/* FLOATING STARS */
+
+.star{
+    position:fixed;
+    color:#fff5d9;
+    font-size:45px;
+    pointer-events:none;
+    animation:float 4s ease-in-out infinite;
+}
+
+.star1{
+    top:17%;
+    left:48%;
+}
+
+.star2{
+    bottom:15%;
+    left:46%;
+    animation-delay:1s;
+}
+
+.star3{
+    top:20%;
+    right:8%;
+    font-size:30px;
+    animation-delay:2s;
+}
+
+.star4{
+    top:65%;
+    left:4%;
+    font-size:28px;
+    animation-delay:1.5s;
+}
+
+.star5{
+    bottom:10%;
+    right:7%;
+    font-size:35px;
+    animation-delay:.5s;
+}
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0) rotate(0deg);
+    }
+
+    50%{
+        transform:translateY(-18px) rotate(15deg);
+    }
+
+}
+
+/* HEADER */
+
+header{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:35px 6%;
+    z-index:10;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    font-size:25px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.logo svg{
+    width:41px;
+    height:36px;
+    fill:#fff4d7;
+}
+
+.sound{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:transparent;
+    color:white;
+    border:2px solid var(--cream);
+    font-size:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.sound:hover{
+    background:var(--cream);
+    color:#ed2035;
+    transform:scale(1.12) rotate(-8deg);
+}
+
+/* HOME PAGE */
+
+#home{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    padding:120px 9% 70px;
+    overflow:hidden;
+}
+
+.content{
+    width:48%;
+    position:relative;
+    z-index:5;
+}
+
+.title{
+    font-size:clamp(75px,10vw,165px);
+    font-weight:700;
+    line-height:.86;
+    letter-spacing:-4px;
+    color:var(--cream);
+    transform:rotate(-6deg);
+    margin-bottom:70px;
+
+    text-shadow:
+    0 5px #ffbd96,
+    0 10px #b30924,
+    0 18px 25px rgba(95,0,0,.35);
+
+    animation:titleEntry .8s ease;
+}
+
+@keyframes titleEntry{
+
+    from{
+        opacity:0;
+        transform:translateY(-60px) rotate(-15deg);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) rotate(-6deg);
+    }
+
+}
+
+/* MENU */
+
+.menu{
+    width:min(100%,450px);
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+.menu-btn{
+    width:100%;
+    min-height:82px;
+    background:var(--cream);
+    color:var(--dark);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 27px;
+    border-radius:23px;
+    font-size:clamp(21px,2vw,30px);
+    font-weight:700;
+    position:relative;
+
+    box-shadow:
+    0 6px #edb17c,
+    0 12px #a40b23,
+    0 20px 28px rgba(100,0,0,.25);
+
+    transition:
+    transform .28s cubic-bezier(.2,.8,.3,1.5),
+    background .25s,
+    box-shadow .25s;
+}
+
+.menu-btn:hover{
+    background:var(--yellow);
+    transform:
+    translateY(-7px)
+    rotate(-2deg)
+    scale(1.04);
+
+    box-shadow:
+    0 7px #e7a733,
+    0 14px #a40b23,
+    0 24px 32px rgba(100,0,0,.3);
+}
+
+.menu-btn:active{
+    transform:translateY(5px);
+    box-shadow:
+    0 3px #edb17c,
+    0 6px #a40b23;
+}
+
+.btn-left{
+    display:flex;
+    align-items:center;
+    gap:17px;
+}
+
+.btn-left svg{
+    width:33px;
+    height:33px;
+    flex-shrink:0;
+}
+
+.arrow{
+    font-size:34px;
+    transition:.3s;
+}
+
+.menu-btn:hover .arrow{
+    transform:translateX(7px);
+}
+
+.free{
+    font-size:14px;
+    background:#b6edaf;
+    color:#15471c;
+    padding:6px 12px;
+    border-radius:12px;
+    letter-spacing:.5px;
+}
+
+.paid{
+    font-size:14px;
+    padding:6px 12px;
+    border-radius:12px;
+    background:#321224;
+    color:#ffda54;
+    letter-spacing:.5px;
+}
+
+/* HEARTMUZE LOGO */
+
+.heart-logo{
+    width:42px!important;
+    height:42px!important;
+    border-radius:12px;
+    background:#170707;
+    padding:3px;
+}
+
+/* MONSTER */
+
+#monster{
+    position:absolute;
+    width:min(62vw,95vh);
+    aspect-ratio:1;
+    right:-2%;
+    bottom:0;
+    z-index:2;
+    pointer-events:none;
+    animation:monsterArrival 1s ease;
+}
+
+#monster canvas{
+    width:100%!important;
+    height:100%!important;
+    position:relative;
+    z-index:2;
+    display:block;
+}
+
+#monster::before{
+    content:"";
+    position:absolute;
+    width:76%;
+    height:15%;
+    left:12%;
+    bottom:5%;
+    border-radius:50%;
+    background:
+    radial-gradient(
+        ellipse,
+        rgba(90,0,15,.72),
+        transparent 70%
+    );
+    filter:blur(9px);
+}
+
+@keyframes monsterArrival{
+
+    from{
+        opacity:0;
+        transform:translateY(80px) scale(.7);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+}
+
+/* ABOUT ME */
+
+#aboutPage{
+    min-height:100vh;
+    text-align:center;
+    position:relative;
+    padding:35px 20px 75px;
+}
+
+.about-title{
+    font-size:clamp(45px,6vw,80px);
+    font-weight:700;
+    text-shadow:
+    0 5px #b30924,
+    0 10px 15px rgba(100,0,0,.25);
+}
+
+.back{
+    position:absolute;
+    left:5%;
+    top:35px;
+    background:var(--cream);
+    color:var(--dark);
+    border-radius:18px;
+    padding:13px 25px;
+    font-size:20px;
+    font-weight:700;
+    box-shadow:0 6px #a50921;
+    z-index:10;
+}
+
+.back:hover{
+    background:var(--yellow);
+    transform:translateY(-4px);
+}
+
+.languages{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+    margin:25px auto 5px;
+}
+
+.lang-btn{
+    background:transparent;
+    border:2px solid var(--cream);
+    color:var(--cream);
+    padding:12px 28px;
+    border-radius:30px;
+    font-size:20px;
+    font-weight:600;
+}
+
+.lang-btn.active,
+.lang-btn:hover{
+    background:var(--cream);
+    color:var(--dark);
+    transform:scale(1.06);
+}
+
+#aboutMonster{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+#aboutMonster #monster{
+    position:relative;
+    right:auto;
+    bottom:auto;
+    width:min(90vw,460px);
+    pointer-events:auto;
+    cursor:pointer;
+    margin:0;
+    animation:monsterCenter .65s ease;
+}
+
+@keyframes monsterCenter{
+
+    from{
+        opacity:.4;
+        transform:
+        translate(30vw,25vh)
+        scale(1.3);
+    }
+
+    to{
+        opacity:1;
+        transform:translate(0,0) scale(1);
+    }
+
+}
+
+#hint{
+    font-size:21px;
+    font-weight:600;
+    margin-bottom:25px;
+}
+
+.story{
+    max-width:800px;
+    margin:auto;
+    background:var(--cream);
+    color:var(--dark);
+    border-radius:30px;
+    text-align:left;
+    padding:32px;
+    font-size:20px;
+    line-height:1.7;
+
+    box-shadow:
+    0 7px #edb17c,
+    0 14px #a50921;
+}
+
+#storyText{
+    white-space:pre-line;
+}
+
+.contact{
+    margin-top:22px;
+    border-top:2px dashed #e7ac89;
+    padding-top:20px;
+}
+
+.contact a{
+    color:#d3112f;
+    font-weight:700;
+    overflow-wrap:anywhere;
+}
+
+/* SPEAKING INDICATOR */
+
+.voice-bars{
+    height:35px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+    margin-bottom:18px;
+}
+
+.voice-bars span{
+    width:5px;
+    height:8px;
+    border-radius:10px;
+    background:var(--cream);
+}
+
+.voice-bars.playing span{
+    animation:voiceWave .55s ease-in-out infinite alternate;
+}
+
+.voice-bars span:nth-child(2){
+    animation-delay:.2s;
+}
+
+.voice-bars span:nth-child(3){
+    animation-delay:.4s;
+}
+
+.voice-bars span:nth-child(4){
+    animation-delay:.1s;
+}
+
+.voice-bars span:nth-child(5){
+    animation-delay:.3s;
+}
+
+@keyframes voiceWave{
+
+    from{
+        height:7px;
+    }
+
+    to{
+        height:32px;
+    }
+
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:850px){
+
+    header{
+        padding:20px 6%;
+    }
+
+    .logo{
+        font-size:17px;
+        gap:8px;
+    }
+
+    .logo svg{
+        width:30px;
+        height:28px;
+    }
+
+    .sound{
+        width:44px;
+        height:44px;
+        font-size:18px;
+    }
+
+    #home{
+        flex-direction:column;
+        justify-content:flex-start;
+        align-items:center;
+        padding:105px 20px 0;
+        min-height:100svh;
+    }
+
+    .content{
+        width:100%;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .title{
+        font-size:clamp(70px,16vw,105px);
+        text-align:center;
+        letter-spacing:-2px;
+        margin-bottom:50px;
+    }
+
+    .menu{
+        width:min(93%,420px);
+        gap:19px;
+    }
+
+    .menu-btn{
+        min-height:62px;
+        padding:12px 18px;
+        font-size:21px;
+        border-radius:18px;
+    }
+
+    .btn-left{
+        gap:11px;
+    }
+
+    .btn-left svg{
+        width:26px;
+        height:26px;
+    }
+
+    .heart-logo{
+        width:35px!important;
+        height:35px!important;
+    }
+
+    .arrow{
+        font-size:27px;
+    }
+
+    .free,.paid{
+        font-size:12px;
+        padding:6px 10px;
+    }
+
+    #monster{
+        position:relative;
+        width:min(100vw,440px);
+        right:auto;
+        bottom:auto;
+        margin-top:15px;
+        margin-left:auto;
+    }
+
+    #aboutPage{
+        padding-top:85px;
+    }
+
+    .back{
+        top:20px;
+        padding:10px 18px;
+        font-size:16px;
+    }
+
+    .story{
+        font-size:17px;
+        padding:22px;
+    }
+
+    .lang-btn{
+        font-size:17px;
+        padding:10px 22px;
+    }
+
+    #hint{
+        font-size:17px;
+    }
+
+    .star{
+        font-size:25px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    *{
+        animation:none!important;
+        transition:none!important;
+    }
+
+}
+
+</style>
 
 </head>
 
 <body>
 
-    <!-- ====================================
-         MAIN WEBSITE
-    ===================================== -->
+<!-- BACKGROUND -->
 
-    <main>
+<div class="background"></div>
 
-        <!-- BACKGROUND DECORATIONS -->
+<div class="star star1">✦</div>
+<div class="star star2">✧</div>
+<div class="star star3">✦</div>
+<div class="star star4">✧</div>
+<div class="star star5">✦</div>
 
-        <svg
-            class="art"
-            viewBox="0 0 1400 850"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-        >
 
-            <defs>
+<!-- HEADER -->
 
-                <path
-                    id="s"
-                    d="
-                    M0 -30
-                    Q4 -4 23 0
-                    Q4 4 0 30
-                    Q-4 4 -23 0
-                    Q-4 -4 0 -30Z
-                    "
-                />
+<header id="header">
 
-            </defs>
+    <div class="logo">
 
-            <use
-                href="#s"
-                x="757"
-                y="182"
-            />
-
-            <use
-                href="#s"
-                transform="translate(797 142) scale(.53)"
-                fill="currentColor"
-            />
-
-            <use
-                href="#s"
-                transform="translate(71 552) scale(.63)"
-            />
-
-            <use
-                href="#s"
-                transform="translate(1280 703) scale(.7)"
-                fill="currentColor"
-            />
+        <svg viewBox="0 0 13 10">
 
             <path
+                fill-rule="evenodd"
                 d="
-                M81 226l29 15
-                m-8-47 23 30
-                m-55 35 31 1
-                M655 638
-                l31 -30
-                -6 30
-                28 -9
-                -38 52
-                5 -36Z
+                M1 0h1v1h1v1h7V1h1V0h1v3
+                h-1v1h2v4h-2V6h-1v3h2v1
+                H9V8H4v2H1V9h2V6H2v2H0V4
+                h2V3H1z
+                m2 4v2h2V4z
+                m5 0v2h2V4z
                 "
-                stroke-width="6"
             />
 
         </svg>
 
+        AyushWas20
 
-        <!-- ====================================
-             HEADER
-        ===================================== -->
+    </div>
 
-        <header>
+    <button
+        id="soundButton"
+        class="sound"
+        aria-label="Toggle sound effects"
+        aria-pressed="false">
 
-            <span>
+        🔇
 
-                <!-- WEBSITE LOGO -->
+    </button>
 
-                <svg
-                    viewBox="0 0 13 10"
-                    style="
-                        width:38px;
-                        height:32px;
-                        stroke:none;
-                        fill:currentColor;
-                    "
-                >
-
-                    <path
-                        fill-rule="evenodd"
-                        d="
-                        M1 0h1v1h1v1h7V1h1V0h1v3
-                        h-1v1h2v4h-2V6h-1v3h2v1
-                        H9V8H4v2H1V9h2V6H2v2H0V4
-                        h2V3H1z
-                        m2 4v2h2V4z
-                        m5 0v2h2V4z
-                        "
-                    />
-
-                </svg>
-
-                AyushWas20
-
-            </span>
+</header>
 
 
-            <!-- SOUND ON/OFF BUTTON -->
+<!-- MAIN WEBSITE -->
+
+<main id="home">
+
+    <div class="content">
+
+        <h1 class="title">
+
+            Dino's<br>Home
+
+        </h1>
+
+        <div class="menu">
+
+
+            <!-- ABOUT ME BUTTON -->
 
             <button
-                id="sound"
-                aria-label="Sound effects"
-                aria-pressed="false"
-            >
+                class="menu-btn"
+                onclick="openAbout()">
 
-                <svg viewBox="0 0 24 24">
+                <span class="btn-left">
 
-                    <path
-                        d="
-                        M3 9h4
-                        l6-5
-                        v16
-                        l-6-5
-                        H3Z
-                        "
-                    />
+                    <svg viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.3"
+                    stroke-linecap="round">
 
-                    <path
-                        id="waves"
-                        d="
-                        M17 10l5 5
-                        m0-5-5 5
-                        "
-                    />
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="10"/>
 
-                </svg>
+                        <path d="M12 11V17"/>
 
-            </button>
-
-        </header>
-
-
-        <!-- ====================================
-             HOME PAGE
-        ===================================== -->
-
-        <section>
-
-            <h1>
-
-                Dino's
-
-                <br>
-
-                Home
-
-            </h1>
-
-
-            <!-- MAIN MENU -->
-
-            <nav aria-label="Main menu">
-
-
-                <!-- ABOUT ME BUTTON -->
-
-                <button id="about">
-
-                    <svg viewBox="0 0 24 24">
-
-                        <path
-                            d="
-                            M22 12
-                            a10 10 0 1 1-20 0
-                            10 10 0 1 1 20 0
-                            M12 11v6
-                            m0-10v.2
-                            "
-                        />
+                        <circle
+                            cx="12"
+                            cy="7"
+                            r=".6"
+                            fill="currentColor"/>
 
                     </svg>
 
                     About Me
 
-                </button>
+                </span>
+
+                <span class="arrow">→</span>
+
+            </button>
 
 
-                <!-- MUMBAI RIDER BUTTON -->
+            <!-- MUMBAI RIDER BUTTON -->
 
-                <button id="rider">
+            <button
+                class="menu-btn"
+                onclick="openMumbaiRider()">
 
-                    <svg viewBox="0 0 24 24">
+                <span class="btn-left">
 
-                        <path
-                            d="
-                            M9 6h6
-                            q5-3 6 4
-                            l1 7
-                            q0 5-6-1
-                            H8
-                            q-6 6-6 1
-                            l1-7
-                            q1-7 6-4Z
-                            M6 11h4
-                            m-2-2v4
-                            m7-1h.2
-                            m2-2h.2
-                            "
-                        />
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                        <path d="
+                        M9 6h6
+                        q5-3 6 4
+                        l1 7
+                        q0 5-6-1
+                        H8
+                        q-6 6-6 1
+                        l1-7
+                        q1-7 6-4Z
+                        M6 11h4
+                        m-2-2v4
+                        m7-1h.2
+                        m2-2h.2
+                        "/>
 
                     </svg>
 
                     Mumbai Rider
 
-                </button>
+                </span>
 
-
-                <!-- HEARTMUZE BUTTON -->
-
-                <button id="heart">
-
-                    <!-- ORIGINAL HEARTMUZE LOGO -->
-
-                    <img
-                        src="assets/heart.png"
-                        alt=""
-                    >
-
-                    HeartMuze
-
-                </button>
-
-
-            </nav>
-
-        </section>
-
-
-        <!-- ====================================
-             3D MONSTER DINO
-        ===================================== -->
-
-        <div id="stage"></div>
-
-
-        <!-- ====================================
-             ABOUT ME PAGE
-        ===================================== -->
-
-        <div id="story">
-
-
-            <!-- BACK BUTTON -->
-
-            <button id="back">
-
-                ← Back
+                <span class="free">FREE</span>
 
             </button>
 
 
-            <h2>
+            <!-- HEARTMUZE BUTTON -->
 
-                About Me
+            <button
+                class="menu-btn"
+                onclick="openHeartMuze()">
 
-            </h2>
+                <span class="btn-left">
 
+                    <!-- HEART MAZE LOGO -->
 
-            <!-- LANGUAGE SELECTION -->
+                    <svg
+                        class="heart-logo"
+                        viewBox="0 0 100 100">
 
-            <div id="languages">
+                        <defs>
 
-                <button lang="hi">
+                            <linearGradient
+                                id="heartGradient"
+                                x1="0"
+                                y1="0"
+                                x2="1"
+                                y2="1">
 
-                    हिंदी
+                                <stop
+                                    offset="0%"
+                                    stop-color="#ff4539"/>
 
-                </button>
+                                <stop
+                                    offset="100%"
+                                    stop-color="#970014"/>
 
-                <button lang="en">
+                            </linearGradient>
 
-                    English
+                        </defs>
 
-                </button>
+                        <path
+                            d="
+                            M50 88
+                            L13 51
+                            C-6 28 22 3 40 18
+                            L50 28
+                            L60 18
+                            C78 3 106 28 87 51
+                            Z"
+                            fill="none"
+                            stroke="url(#heartGradient)"
+                            stroke-width="7"
+                            stroke-linejoin="round"/>
 
-            </div>
+                        <path
+                            d="
+                            M50 74
+                            L23 47
+                            L23 32
+                            L33 28
+                            L50 45
+                            L67 28
+                            L77 32
+                            L77 47
+                            L62 62"
+                            fill="none"
+                            stroke="#cd1423"
+                            stroke-width="4"/>
 
+                        <path
+                            d="
+                            M30 51
+                            Q50 32 70 51
+                            Q50 70 30 51Z"
+                            fill="#fff2d4"/>
 
-            <!-- MONSTER CENTER POSITION -->
+                        <circle
+                            cx="50"
+                            cy="51"
+                            r="9"
+                            fill="#871c0d"/>
 
-            <div id="spot"></div>
+                        <circle
+                            cx="50"
+                            cy="51"
+                            r="5"
+                            fill="#090909"/>
 
+                        <circle
+                            cx="47"
+                            cy="48"
+                            r="2"
+                            fill="white"/>
 
-            <!-- VOICEOVER INSTRUCTIONS -->
+                    </svg>
 
-            <div
-                id="hint"
-                role="status"
-            ></div>
+                    HeartMuze
 
+                </span>
 
-            <!-- ABOUT ME STORY -->
+                <span class="paid">BUY ↗</span>
 
-            <article></article>
-
+            </button>
 
         </div>
 
-    </main>
+    </div>
 
 
-    <!-- ====================================
-         THREE.JS 3D LIBRARY
-    ===================================== -->
+    <!-- 3D MONSTER CONTAINER -->
 
-    <script src="assets/three.min.js"></script>
+    <div id="monster"></div>
 
-
-    <!-- ====================================
-         HINDI AND ENGLISH VOICEOVER
-
-         Original MP3 recordings
-         About Me script
-         Lip sync timing data
-    ===================================== -->
-
-    <script src="assets/voices.js"></script>
+</main>
 
 
-    <!-- ====================================
-         MONSTER DINO ENGINE
+<!-- ABOUT ME PAGE -->
 
-         3D body
-         Golden horns
-         Cursor tracking
-         Eye movement
-         Angry expressions
-         Blinking animation
-         Breathing animation
-         Lip sync
-         Voice playback
-         Sound effects
-    ===================================== -->
+<section id="aboutPage" hidden>
 
-    <script src="assets/dino.js"></script>
+    <button
+        class="back"
+        onclick="closeAbout()">
+
+        ← Back
+
+    </button>
+
+    <h1 class="about-title">
+
+        About Me
+
+    </h1>
+
+    <div class="languages">
+
+        <button
+            class="lang-btn active"
+            id="hindiButton"
+            onclick="selectLanguage('hindi')">
+
+            हिंदी
+
+        </button>
+
+        <button
+            class="lang-btn"
+            id="englishButton"
+            onclick="selectLanguage('english')">
+
+            English
+
+        </button>
+
+    </div>
 
 
-    <!-- ====================================
-         WEBSITE BUTTON FUNCTIONS
-    ===================================== -->
+    <!-- MONSTER CENTER -->
 
-    <script>
+    <div id="aboutMonster"></div>
 
-        // ABOUT ME BUTTON
 
-        document.getElementById("about")
-        .onclick = function(){
+    <!-- VOICE ANIMATION -->
 
-            openStory();
+    <div class="voice-bars" id="voiceBars">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+
+    <!-- INSTRUCTIONS -->
+
+    <div id="hint" role="status">
+
+        डिनो पर क्लिक करके मेरी कहानी सुनो!
+
+    </div>
+
+
+    <!-- ABOUT ME STORY -->
+
+    <div class="story">
+
+        <p id="storyText"></p>
+
+        <div class="contact">
+
+            <strong>Business Contact</strong>
+
+            <br>
+
+            <a href="mailto:officialayushwas20yt@gmail.com">
+
+                officialayushwas20yt@gmail.com
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* =====================================
+   GAME DOWNLOAD LINKS
+===================================== */
+
+const MUMBAI_RIDER_LINK =
+"https://drive.google.com/file/d/1RcBOI88fO53tXpNLvFTWPyDcj4TX9bVc/view?usp=sharing";
+
+const HEARTMUZE_LINK =
+"https://ayushwas20.itch.io/heartmuze";
+
+
+/* =====================================
+   WEBSITE VARIABLES
+===================================== */
+
+const home =
+document.getElementById("home");
+
+const header =
+document.getElementById("header");
+
+const monsterBox =
+document.getElementById("monster");
+
+const aboutPage =
+document.getElementById("aboutPage");
+
+const aboutMonster =
+document.getElementById("aboutMonster");
+
+const storyText =
+document.getElementById("storyText");
+
+const hint =
+document.getElementById("hint");
+
+const voiceBars =
+document.getElementById("voiceBars");
+
+let mouseX = innerWidth*.3;
+
+let mouseY = innerHeight*.4;
+
+let angry = false;
+
+let speaking = false;
+
+let aboutOpen = false;
+
+let language = "hindi";
+
+let soundEnabled = false;
+
+let audioContext = null;
+
+let speech = null;
+
+let speechSession = 0;
+
+let lastWordTime = 0;
+
+const reduceMotion =
+window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
+
+/* =====================================
+   MUMBAI RIDER
+===================================== */
+
+function openMumbaiRider(){
+
+    window.location.href =
+    MUMBAI_RIDER_LINK;
+
+}
+
+
+/* =====================================
+   HEARTMUZE ITCH.IO
+===================================== */
+
+function openHeartMuze(){
+
+    window.location.href =
+    HEARTMUZE_LINK;
+
+}
+
+
+/* =====================================
+   ABOUT ME SCRIPT
+===================================== */
+
+const stories = {
+
+hindi:`हेलो गाइज़!
+
+मैं आयुष का पालतू हूँ। मेरा नाम मॉन्स्टर डिनो है। उसने मुझे आपको उसके बारे में बताने के लिए यहाँ रखा है।
+
+वह बहुत बुरा है लेकिन साथ ही वह बहुत आज्ञाकारी है।
+
+जब वह 10 साल का था तो उसने यूट्यूबर बनने का फैसला किया। उसने वीडियो बनाना शुरू कर दिया और 13 साल की उम्र तक वह आमतौर पर गेमिंग वीडियो बनाता था लेकिन भाग्य ने उसे बीच की उंगली दिखा दी।
+
+उसने मुझे बताया कि उसने अपने जीवन में कई चीजें सीखी हैं। वास्तव में मुझे उस पर बहुत गर्व है।
+
+उसकी भी आपकी तरह एक गर्लफ्रेंड थी। लेकिन उसने उसे बीच वाली उंगली भी दी।
+
+मुझे नहीं पता कि उसे उंगली पसंद है या नहीं।
+
+खैर यदि आप उसके साथ व्यावसायिक बातचीत करना चाहते हैं तो यह उसकी मेल आईडी है।`,
+
+english:`Hello guys!
+
+I am Ayush's pet. My name is Monster Dino. He kept me here to tell you about him.
+
+He is very bad, but he is also very obedient.
+
+When he was 10, he decided to become a YouTuber. He started making videos and until he was 13, he usually made gaming videos.
+
+But fate gave him the middle finger.
+
+He told me that he has learnt several things in his life. Actually, I am very proud of him.
+
+He had a girlfriend just like you. But she also gave him the middle finger.
+
+I don't know whether he likes the finger or not.
+
+Well, if you want to talk business with him, this is his email address.`
+
+};
+
+
+/* =====================================
+   SOUND EFFECTS
+===================================== */
+
+function createAudio(){
+
+    const AudioEngine =
+    window.AudioContext ||
+    window.webkitAudioContext;
+
+    if(!AudioEngine) return;
+
+    if(!audioContext){
+
+        audioContext =
+        new AudioEngine();
+
+    }
+
+    if(audioContext.state === "suspended"){
+
+        audioContext.resume();
+
+    }
+
+}
+
+function playSound(){
+
+    if(!soundEnabled) return;
+
+    createAudio();
+
+    if(!audioContext) return;
+
+    const oscillator =
+    audioContext.createOscillator();
+
+    const gain =
+    audioContext.createGain();
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(
+
+        470,
+
+        audioContext.currentTime
+
+    );
+
+    oscillator.frequency
+    .exponentialRampToValueAtTime(
+
+        150,
+
+        audioContext.currentTime+.15
+
+    );
+
+    gain.gain.setValueAtTime(
+
+        .07,
+
+        audioContext.currentTime
+
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+
+        .001,
+
+        audioContext.currentTime+.15
+
+    );
+
+    oscillator.connect(gain);
+
+    gain.connect(
+        audioContext.destination
+    );
+
+    oscillator.start();
+
+    oscillator.stop(
+        audioContext.currentTime+.16
+    );
+
+}
+
+document.getElementById("soundButton")
+.onclick = function(){
+
+    soundEnabled = !soundEnabled;
+
+    this.textContent =
+    soundEnabled ? "🔊" : "🔇";
+
+    this.setAttribute(
+        "aria-pressed",
+        String(soundEnabled)
+    );
+
+    playSound();
+
+};
+
+
+/* =====================================
+   CURSOR TRACKING
+===================================== */
+
+window.addEventListener(
+    "pointermove",
+    function(event){
+
+        mouseX = event.clientX;
+
+        mouseY = event.clientY;
+
+    }
+);
+
+window.addEventListener(
+    "pointerdown",
+    function(event){
+
+        mouseX = event.clientX;
+
+        mouseY = event.clientY;
+
+    }
+);
+
+document.querySelectorAll(".menu-btn")
+.forEach(button=>{
+
+    button.addEventListener(
+        "pointerenter",
+        ()=>{
+
+            angry = true;
+
+            playSound();
+
+        }
+    );
+
+    button.addEventListener(
+        "pointerleave",
+        ()=>{
+
+            angry = false;
+
+        }
+    );
+
+    button.addEventListener(
+        "focus",
+        ()=>{
+
+            angry = true;
+
+        }
+    );
+
+    button.addEventListener(
+        "blur",
+        ()=>{
+
+            angry = false;
+
+        }
+    );
+
+});
+
+window.addEventListener("pageshow",()=>{
+
+    angry = false;
+
+});
+
+
+/* =====================================
+   ABOUT ME NAVIGATION
+===================================== */
+
+function openAbout(){
+
+    angry = false;
+
+    aboutOpen = true;
+
+    home.hidden = true;
+
+    header.hidden = true;
+
+    aboutPage.hidden = false;
+
+    aboutMonster.appendChild(
+        monsterBox
+    );
+
+    monsterBox.setAttribute(
+        "role",
+        "button"
+    );
+
+    monsterBox.setAttribute(
+        "tabindex",
+        "0"
+    );
+
+    monsterBox.setAttribute(
+        "aria-label",
+        "Play Monster Dino voice"
+    );
+
+    selectLanguage(language);
+
+    window.scrollTo(0,0);
+
+    window.dispatchEvent(
+        new Event("resize")
+    );
+
+}
+
+function closeAbout(){
+
+    stopVoice();
+
+    aboutOpen = false;
+
+    angry = false;
+
+    home.appendChild(monsterBox);
+
+    monsterBox.removeAttribute("role");
+
+    monsterBox.removeAttribute("tabindex");
+
+    aboutPage.hidden = true;
+
+    home.hidden = false;
+
+    header.hidden = false;
+
+    window.scrollTo(0,0);
+
+    window.dispatchEvent(
+        new Event("resize")
+    );
+
+}
+
+
+/* =====================================
+   LANGUAGE SELECTION
+===================================== */
+
+function selectLanguage(lang){
+
+    stopVoice();
+
+    language = lang;
+
+    storyText.textContent =
+    stories[language];
+
+    storyText.lang =
+    lang === "hindi" ? "hi" : "en";
+
+    document.getElementById("hindiButton")
+    .classList.toggle(
+
+        "active",
+
+        lang === "hindi"
+
+    );
+
+    document.getElementById("englishButton")
+    .classList.toggle(
+
+        "active",
+
+        lang === "english"
+
+    );
+
+    hint.textContent =
+    lang === "hindi"
+
+    ? "डिनो पर क्लिक करके मेरी कहानी सुनो!"
+
+    : "Click Dino to hear my story!";
+
+}
+
+
+/* =====================================
+   BROWSER VOICEOVER
+===================================== */
+
+function stopVoice(){
+
+    speechSession++;
+
+    speaking = false;
+
+    speech = null;
+
+    voiceBars.classList.remove("playing");
+
+    if("speechSynthesis" in window){
+
+        window.speechSynthesis.cancel();
+
+    }
+
+}
+
+function playVoice(){
+
+    if(!aboutOpen) return;
+
+    if(speaking || speech){
+
+        stopVoice();
+
+        hint.textContent =
+        language === "hindi"
+
+        ? "दोबारा सुनने के लिए क्लिक करो!"
+
+        : "Click to listen again!";
+
+        return;
+
+    }
+
+    if(!("speechSynthesis" in window)){
+
+        hint.textContent =
+        "Voice playback is unavailable.";
+
+        return;
+
+    }
+
+    const synth =
+    window.speechSynthesis;
+
+    const session = ++speechSession;
+
+    const selectedLanguage =
+    language === "hindi"
+    ? "hi-IN"
+    : "en-IN";
+
+    const voices = synth.getVoices();
+
+    const selectedVoice =
+
+    voices.find(v=>
+        v.lang === selectedLanguage
+    )
+
+    ||
+
+    voices.find(v=>
+        v.lang.startsWith(
+            selectedLanguage.slice(0,2)
+        )
+    );
+
+    const paragraphs =
+
+    stories[language]
+    .split(/\n+/)
+    .filter(text=>text.trim());
+
+    let index = 0;
+
+    function speakNext(){
+
+        if(session !== speechSession){
+            return;
+        }
+
+        if(index >= paragraphs.length){
+
+            speaking = false;
+
+            speech = null;
+
+            voiceBars.classList.remove(
+                "playing"
+            );
+
+            hint.textContent =
+            language === "hindi"
+
+            ? "फिर से सुनने के लिए क्लिक करो!"
+
+            : "Click to listen again!";
+
+            return;
+
+        }
+
+        const utterance =
+        new SpeechSynthesisUtterance(
+            paragraphs[index]
+        );
+
+        speech = utterance;
+
+        utterance.lang =
+        selectedLanguage;
+
+        utterance.pitch = 1.2;
+
+        utterance.rate = .98;
+
+        utterance.volume = 1;
+
+        if(selectedVoice){
+
+            utterance.voice =
+            selectedVoice;
+
+        }
+
+        utterance.onstart = ()=>{
+
+            if(session !== speechSession){
+                return;
+            }
+
+            speaking = true;
+
+            lastWordTime =
+            performance.now();
+
+            voiceBars.classList.add(
+                "playing"
+            );
+
+            hint.textContent =
+            language === "hindi"
+
+            ? "रोकने के लिए डिनो पर क्लिक करो"
+
+            : "Click Dino to stop";
 
         };
 
+        utterance.onboundary = ()=>{
 
-        // MUMBAI RIDER DOWNLOAD
-
-        document.getElementById("rider")
-        .onclick = function(){
-
-            window.location.href =
-            "https://drive.google.com/file/d/1RcBOI88fO53tXpNLvFTWPyDcj4TX9bVc/view?usp=sharing";
+            lastWordTime =
+            performance.now();
 
         };
 
+        utterance.onend = ()=>{
 
-        // HEARTMUZE ITCH.IO PURCHASE PAGE
+            if(session !== speechSession){
+                return;
+            }
 
-        document.getElementById("heart")
-        .onclick = function(){
+            index++;
 
-            window.location.href =
-            "https://ayushwas20.itch.io/heartmuze";
+            speakNext();
 
         };
 
+        utterance.onerror = ()=>{
 
-        // BUTTON HOVER SOUND
+            if(session !== speechSession){
+                return;
+            }
 
-        document.querySelectorAll("nav button")
-        .forEach(function(button){
+            stopVoice();
 
-            button.onpointerenter = function(){
+            hint.textContent =
+            language === "hindi"
 
-                beep();
+            ? "हिंदी आवाज़ उपलब्ध नहीं है।"
 
-            };
+            : "Voice unavailable.";
+
+        };
+
+        synth.speak(utterance);
+
+    }
+
+    speakNext();
+
+}
+
+monsterBox.addEventListener(
+    "click",
+    playVoice
+);
+
+monsterBox.addEventListener(
+    "keydown",
+    event=>{
+
+        if(
+            event.key === "Enter" ||
+            event.key === " "
+        ){
+
+            event.preventDefault();
+
+            playVoice();
+
+        }
+
+    }
+);
+
+window.addEventListener(
+    "keydown",
+    event=>{
+
+        if(
+            event.key === "Escape" &&
+            aboutOpen
+        ){
+
+            closeAbout();
+
+        }
+
+    }
+);
 
 
-            // ADD ARROW ICON TO BUTTONS
+/* =====================================
+   THREE.JS 3D MONSTER DINO
+===================================== */
 
-            button.insertAdjacentHTML(
+function createMonster(){
 
-                "beforeend",
+    const scene = new THREE.Scene();
 
-                `<svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                >
+    const camera =
+    new THREE.PerspectiveCamera(
 
-                    <path
-                        d="
-                        M3 12h17
-                        m-7-7
-                        7 7
-                        -7 7
-                        "
-                    />
+        32,
 
-                </svg>`
+        1,
+
+        .1,
+
+        100
+
+    );
+
+    camera.position.z = 11;
+
+    const renderer =
+    new THREE.WebGLRenderer({
+
+        antialias:true,
+
+        alpha:true
+
+    });
+
+    renderer.setPixelRatio(
+
+        Math.min(
+            window.devicePixelRatio,
+            2
+        )
+
+    );
+
+    renderer.outputColorSpace =
+    THREE.SRGBColorSpace;
+
+    monsterBox.appendChild(
+        renderer.domElement
+    );
+
+
+    /* RESIZE */
+
+    function resize(){
+
+        const size =
+        monsterBox.clientWidth;
+
+        if(size > 0){
+
+            renderer.setSize(
+
+                size,
+
+                size,
+
+                false
 
             );
 
+        }
+
+    }
+
+    resize();
+
+    window.addEventListener(
+        "resize",
+        resize
+    );
+
+    if(window.ResizeObserver){
+
+        new ResizeObserver(resize)
+        .observe(monsterBox);
+
+    }
+
+
+    /* LIGHTING */
+
+    const ambient =
+    new THREE.HemisphereLight(
+
+        0xfff9f2,
+
+        0xffa1a1,
+
+        1.7
+
+    );
+
+    scene.add(ambient);
+
+    const mainLight =
+    new THREE.DirectionalLight(
+
+        0xfff5e6,
+
+        2.4
+
+    );
+
+    mainLight.position.set(-4,6,5);
+
+    scene.add(mainLight);
+
+    const rimLight =
+    new THREE.DirectionalLight(
+
+        0xffd7b5,
+
+        3.5
+
+    );
+
+    rimLight.position.set(5,4,-4);
+
+    scene.add(rimLight);
+
+    const frontLight =
+    new THREE.DirectionalLight(
+
+        0xffffff,
+
+        .65
+
+    );
+
+    frontLight.position.set(2,1,5);
+
+    scene.add(frontLight);
+
+
+    /* MATERIALS */
+
+    function material(color,roughness=.45){
+
+        return new THREE.MeshStandardMaterial({
+
+            color:color,
+
+            roughness:roughness,
+
+            metalness:.02
+
         });
 
-    </script>
+    }
+
+    const red = material(0xef1428);
+
+    const gold = material(
+        0xffb628,
+        .35
+    );
+
+    const white = material(0xfff9e9);
+
+    const dark = material(0x260e1b);
+
+    const black = material(
+        0x150f20,
+        .18
+    );
+
+    const pink = material(0xff5870);
+
+    const cheek = material(0xff5361);
+
+    const highlight =
+    new THREE.MeshBasicMaterial({
+
+        color:0xffffff
+
+    });
+
+
+    /* MONSTER GROUP */
+
+    const body =
+    new THREE.Group();
+
+    scene.add(body);
+
+    const face =
+    new THREE.Group();
+
+    body.add(face);
+
+
+    /* SHAPE CREATOR */
+
+    const sphere =
+    new THREE.SphereGeometry(
+
+        1,
+
+        48,
+
+        32
+
+    );
+
+    function ball(
+        parent,
+        mat,
+        x,y,z,
+        width,
+        height=width,
+        depth=width
+    ){
+
+        const object =
+        new THREE.Mesh(
+
+            sphere,
+
+            mat
+
+        );
+
+        object.position.set(x,y,z);
+
+        object.scale.set(
+
+            width,
+
+            height,
+
+            depth
+
+        );
+
+        parent.add(object);
+
+        return object;
+
+    }
+
+
+    /* ROUND BODY */
+
+    const bodyGeometry =
+    new THREE.SphereGeometry(
+
+        1,
+
+        72,
+
+        56
+
+    );
+
+    const vertices =
+    bodyGeometry.attributes.position;
+
+    for(let i=0;i<vertices.count;i++){
+
+        const x = vertices.getX(i);
+
+        const y = vertices.getY(i);
+
+        const z = vertices.getZ(i);
+
+        const shape =
+
+        Math.pow(
+
+            Math.max(
+                .00001,
+                1-y*y
+            ),
+
+            -.1
+
+        )*(1-.08*y);
+
+        vertices.setXYZ(
+
+            i,
+
+            x*1.86*shape,
+
+            Math.sign(y)*
+            Math.pow(
+                Math.abs(y),
+                .87
+            )*1.75,
+
+            z*1.48*shape
+
+        );
+
+    }
+
+    bodyGeometry.computeVertexNormals();
+
+    const monsterBody =
+    new THREE.Mesh(
+
+        bodyGeometry,
+
+        red
+
+    );
+
+    body.add(monsterBody);
+
+
+    /* GOLDEN HORNS */
+
+    function createHorn(side){
+
+        const points = [];
+
+        for(let i=0;i<40;i++){
+
+            const t = i/39;
+
+            const radius =
+
+            .41*Math.pow(
+
+                1-Math.pow(t,1.6),
+
+                .66
+
+            );
+
+            points.push(
+
+                new THREE.Vector2(
+
+                    radius,
+
+                    t*1.15
+
+                )
+
+            );
+
+        }
+
+        const geometry =
+        new THREE.LatheGeometry(
+
+            points,
+
+            48
+
+        );
+
+        const positions =
+        geometry.attributes.position;
+
+        for(
+            let i=0;
+            i<positions.count;
+            i++
+        ){
+
+            const y = positions.getY(i);
+
+            positions.setX(
+
+                i,
+
+                positions.getX(i)+
+
+                side*(.86*y-.42*y*y)
+
+            );
+
+        }
+
+        geometry.computeVertexNormals();
+
+        const horn =
+        new THREE.Mesh(
+
+            geometry,
+
+            gold
+
+        );
+
+        horn.position.set(
+
+            side*1.05,
+
+            1.14,
+
+            0
+
+        );
+
+        body.add(horn);
+
+    }
+
+    createHorn(-1);
+
+    createHorn(1);
+
+
+    /* HANDS AND FEET */
+
+    const arms = [];
+
+    const eyes = [];
+
+    for(const side of [-1,1]){
+
+        const arm = ball(
+
+            body,
+
+            red,
+
+            side*1.72,
+
+            -.66,
+
+            .34,
+
+            .42,
+
+            .73,
+
+            .49
+
+        );
+
+        arm.rotation.z = side*.46;
+
+        arms.push({
+
+            arm:arm,
+
+            side:side
+
+        });
+
+        ball(
+
+            body,
+
+            red,
+
+            side*.94,
+
+            -1.61,
+
+            .35,
+
+            .65,
+
+            .45,
+
+            .82
+
+        );
+
+
+        /* WHITE EYES */
+
+        const eye =
+        new THREE.Group();
+
+        eye.position.set(
+
+            side*.68,
+
+            .28,
+
+            1.31
+
+        );
+
+        face.add(eye);
+
+        ball(
+
+            eye,
+
+            white,
+
+            0,0,0,
+
+            .635,
+
+            .73,
+
+            .49
+
+        );
+
+
+        /* PUPILS */
+
+        const pupil =
+        new THREE.Group();
+
+        eye.add(pupil);
+
+        ball(
+
+            pupil,
+
+            black,
+
+            0,0,.438,
+
+            .348,
+
+            .391,
+
+            .171
+
+        );
+
+
+        /* EYE REFLECTIONS */
+
+        ball(
+
+            pupil,
+
+            highlight,
+
+            -.11,
+
+            .14,
+
+            .57,
+
+            .085
+
+        );
+
+        ball(
+
+            pupil,
+
+            highlight,
+
+            .075,
+
+            .033,
+
+            .601,
+
+            .037
+
+        );
+
+
+        /* EYEBROWS */
+
+        const brow = ball(
+
+            face,
+
+            dark,
+
+            side*.69,
+
+            1.09,
+
+            1.23,
+
+            .47,
+
+            .105,
+
+            .12
+
+        );
+
+        eyes.push({
+
+            eye:eye,
+
+            pupil:pupil,
+
+            brow:brow,
+
+            side:side
+
+        });
+
+
+        /* CHEEKS */
+
+        const blush = ball(
+
+            face,
+
+            cheek,
+
+            side*1.13,
+
+            -.34,
+
+            1.22,
+
+            .255,
+
+            .122,
+
+            .072
+
+        );
+
+        blush.rotation.y = side*.6;
+
+    }
+
+
+    /* MOUTH */
+
+    const mouth =
+    new THREE.Group();
+
+    mouth.position.set(
+
+        0,
+
+        -.49,
+
+        1.46
+
+    );
+
+    face.add(mouth);
+
+    ball(
+
+        mouth,
+
+        dark,
+
+        0,0,0,
+
+        .48,
+
+        .31,
+
+        .095
+
+    );
+
+
+    /* TONGUE */
+
+    ball(
+
+        mouth,
+
+        pink,
+
+        0,
+
+        -.16,
+
+        .071,
+
+        .265,
+
+        .115,
+
+        .04
+
+    );
+
+
+    /* CUTE TEETH */
+
+    for(const side of [-1,1]){
+
+        const tooth = ball(
+
+            mouth,
+
+            white,
+
+            side*.29,
+
+            .14,
+
+            .09,
+
+            .082,
+
+            .127,
+
+            .06
+
+        );
+
+        tooth.rotation.z =
+        -side*.29;
+
+    }
+
+
+    /* ANGRY MOUTH */
+
+    const angryCurve =
+    new THREE.CatmullRomCurve3([
+
+        new THREE.Vector3(
+            -.43,-.62,1.45
+        ),
+
+        new THREE.Vector3(
+            0,-.42,1.52
+        ),
+
+        new THREE.Vector3(
+            .43,-.62,1.45
+        )
+
+    ]);
+
+    const angryMouth =
+    new THREE.Mesh(
+
+        new THREE.TubeGeometry(
+
+            angryCurve,
+
+            32,
+
+            .065,
+
+            16,
+
+            false
+
+        ),
+
+        dark
+
+    );
+
+    face.add(angryMouth);
+
+    angryMouth.visible = false;
+
+
+    /* ANIMATION VARIABLES */
+
+    let smoothX = 0;
+
+    let smoothY = 0;
+
+    let anger = 0;
+
+    let mouthLevel = 0;
+
+    let lastTime = performance.now();
+
+
+    /* MAIN ANIMATION LOOP */
+
+    function animate(now){
+
+        requestAnimationFrame(animate);
+
+        const time = now*.001;
+
+        const delta = Math.min(
+
+            .1,
+
+            (now-lastTime)/1000
+
+        );
+
+        lastTime = now;
+
+        const smooth =
+        1-Math.exp(-12*delta);
+
+        const rect =
+        monsterBox.getBoundingClientRect();
+
+        if(!rect.width) return;
+
+
+        /* EYE TRACKING */
+
+        const dx =
+
+        (mouseX-rect.left)/
+        rect.width-.5;
+
+        const dy =
+
+        .46-
+        (mouseY-rect.top)/
+        rect.height;
+
+        const distance =
+        Math.hypot(dx,dy,.17);
+
+        smoothX +=
+
+        (dx/distance-smoothX)*smooth;
+
+        smoothY +=
+
+        (dy/distance-smoothY)*smooth;
+
+
+        /* ANGER TRANSITION */
+
+        const targetAnger =
+        angry || speaking ? 1 : 0;
+
+        anger +=
+
+        (targetAnger-anger)*smooth;
+
+
+        /* BREATHING */
+
+        const breathing =
+
+        reduceMotion.matches
+
+        ? 0
+
+        : Math.sin(time*2.8);
+
+        body.position.y =
+
+        -.19+breathing*.046;
+
+        body.rotation.y =
+
+        smoothX*.32;
+
+        body.rotation.x =
+
+        -smoothY*.2;
+
+        body.rotation.z =
+
+        breathing*.025;
+
+
+        /* FRUSTRATED EXPRESSION */
+
+        if(speaking && !reduceMotion.matches){
+
+            body.rotation.z +=
+
+            Math.sin(time*4)*.07+
+
+            mouthLevel*.045;
+
+            body.rotation.x +=
+
+            Math.sin(time*5)*.045;
+
+        }
+
+        else if(
+            angry &&
+            !reduceMotion.matches
+        ){
+
+            body.rotation.z +=
+
+            Math.sin(time*45)*.027;
+
+        }
+
+
+        /* BLINKING */
+
+        const blink =
+
+        reduceMotion.matches
+
+        ? 1
+
+        : 1-.96*Math.exp(
+
+            -Math.pow(
+
+                (now%5100-4700)/57,
+
+                2
+
+            )
+
+        );
+
+
+        /* EYES AND EYEBROWS */
+
+        eyes.forEach(item=>{
+
+            const side = item.side;
+
+            item.pupil.rotation.set(
+
+                -smoothY*.55,
+
+                smoothX*.52-side*.075,
+
+                0,
+
+                "YXZ"
+
+            );
+
+            item.eye.scale.y =
+
+            (1-.16*anger)*blink;
+
+            item.brow.rotation.z =
+
+            side*(anger*.72-.14);
+
+            item.brow.position.y =
+
+            1.1-.41*anger;
+
+            item.brow.position.z =
+
+            1.23+.61*anger;
+
+            item.brow.scale.x =
+
+            .37+.22*anger;
+
+            item.brow.scale.y =
+
+            .09+.05*anger;
+
+            if(speaking){
+
+                item.brow.rotation.z +=
+
+                Math.sin(time*7)*.12;
+
+                item.brow.position.y +=
+
+                side*.065;
+
+            }
+
+        });
+
+
+        /* TALKING MOUTH ANIMATION */
+
+        const wordAge =
+        now-lastWordTime;
+
+        const speechMotion =
+
+        speaking
+
+        ? Math.abs(
+
+            Math.sin(time*17)*.65+
+
+            Math.sin(time*9)*.25
+
+        )+
+
+        .12*Math.exp(
+            -wordAge/180
+        )
+
+        : 0;
+
+        mouthLevel +=
+
+        (speechMotion-mouthLevel)*
+
+        (1-Math.exp(-24*delta));
+
+        if(speaking){
+
+            mouth.visible = true;
+
+            angryMouth.visible = false;
+
+            mouth.scale.y =
+
+            .18+mouthLevel*1.2;
+
+            mouth.scale.x =
+
+            .78+mouthLevel*.35;
+
+            mouth.rotation.z =
+
+            -.12+
+
+            Math.sin(time*6)*.04;
+
+        }else{
+
+            mouth.visible =
+            anger<.5;
+
+            angryMouth.visible =
+            anger>=.5;
+
+            mouth.scale.set(1,1,1);
+
+            mouth.rotation.z = 0;
+
+        }
+
+
+        /* HAND ANIMATION */
+
+        arms.forEach(item=>{
+
+            item.arm.rotation.z =
+
+            item.side*(
+
+                .48+
+
+                breathing*.12+
+
+                anger*.78
+
+            );
+
+            if(
+                speaking &&
+                !reduceMotion.matches
+            ){
+
+                item.arm.rotation.z +=
+
+                item.side*
+
+                Math.sin(time*5)*.2;
+
+            }
+
+        });
+
+
+        /* RENDER MONSTER */
+
+        renderer.render(
+
+            scene,
+
+            camera
+
+        );
+
+    }
+
+    requestAnimationFrame(animate);
+
+}
+
+
+/* =====================================
+   FALLBACK MONSTER
+
+   Used if WebGL or Three.js fails
+===================================== */
+
+function createFallback(){
+
+    monsterBox.innerHTML = `
+
+    <svg
+        viewBox="-150 -150 300 300"
+        width="100%"
+        height="100%">
+
+        <defs>
+
+            <radialGradient
+                id="monsterRed"
+                cx="35%"
+                cy="25%"
+                r="80%">
+
+                <stop
+                    offset="0%"
+                    stop-color="#ff7563"/>
+
+                <stop
+                    offset="60%"
+                    stop-color="#ed1429"/>
+
+                <stop
+                    offset="100%"
+                    stop-color="#a60025"/>
+
+            </radialGradient>
+
+        </defs>
+
+        <path
+            d="
+            M-85 -55
+            Q-102 -95 -87 -123
+            L-48 -71Z"
+            fill="#ffb628"/>
+
+        <path
+            d="
+            M85 -55
+            Q102 -95 87 -123
+            L48 -71Z"
+            fill="#ffb628"/>
+
+        <g fill="url(#monsterRed)">
+
+            <ellipse
+                cx="-50"
+                cy="88"
+                rx="35"
+                ry="23"/>
+
+            <ellipse
+                cx="50"
+                cy="88"
+                rx="35"
+                ry="23"/>
+
+            <ellipse
+                cx="-91"
+                cy="35"
+                rx="21"
+                ry="35"/>
+
+            <ellipse
+                cx="91"
+                cy="35"
+                rx="21"
+                ry="35"/>
+
+            <circle r="98"/>
+
+        </g>
+
+        <g fill="#fff9e9">
+
+            <ellipse
+                cx="-35"
+                cy="-14"
+                rx="32"
+                ry="38"/>
+
+            <ellipse
+                cx="35"
+                cy="-14"
+                rx="32"
+                ry="38"/>
+
+        </g>
+
+        <g id="fallbackEyes">
+
+            <circle
+                cx="-35"
+                cy="-14"
+                r="19"
+                fill="#251328"/>
+
+            <circle
+                cx="35"
+                cy="-14"
+                r="19"
+                fill="#251328"/>
+
+            <circle
+                cx="-41"
+                cy="-20"
+                r="6"
+                fill="white"/>
+
+            <circle
+                cx="29"
+                cy="-20"
+                r="6"
+                fill="white"/>
+
+        </g>
+
+        <ellipse
+            id="leftBrow"
+            cx="-35"
+            cy="-53"
+            rx="25"
+            ry="6"
+            fill="#291022"/>
+
+        <ellipse
+            id="rightBrow"
+            cx="35"
+            cy="-53"
+            rx="25"
+            ry="6"
+            fill="#291022"/>
+
+        <path
+            id="fallbackMouth"
+            fill="#291022"/>
+
+    </svg>
+
+    `;
+
+    const pupils =
+    document.getElementById(
+        "fallbackEyes"
+    );
+
+    const leftBrow =
+    document.getElementById(
+        "leftBrow"
+    );
+
+    const rightBrow =
+    document.getElementById(
+        "rightBrow"
+    );
+
+    const mouth =
+    document.getElementById(
+        "fallbackMouth"
+    );
+
+    function updateFallback(time){
+
+        const rect =
+        monsterBox.getBoundingClientRect();
+
+        const dx =
+
+        mouseX-rect.left-rect.width/2;
+
+        const dy =
+
+        mouseY-rect.top-rect.height/2;
+
+        const distance =
+
+        Math.hypot(dx,dy,45);
+
+        pupils.setAttribute(
+
+            "transform",
+
+            "translate("+
+
+            dx*12/distance+
+
+            ","+
+
+            dy*14/distance+
+
+            ")"
+
+        );
+
+        const mad =
+        angry || speaking;
+
+        leftBrow.setAttribute(
+
+            "transform",
+
+            mad
+
+            ? "translate(0 12) rotate(28 -35 -53)"
+
+            : "rotate(-8 -35 -53)"
+
+        );
+
+        rightBrow.setAttribute(
+
+            "transform",
+
+            mad
+
+            ? "translate(0 12) rotate(-28 35 -53)"
+
+            : "rotate(8 35 -53)"
+
+        );
+
+        if(speaking){
+
+            const level =
+
+            Math.abs(
+                Math.sin(time*.018)
+            );
+
+            mouth.setAttribute(
+
+                "d",
+
+                "M-24 40 Q0 26 24 40 Q0 "+
+
+                (45+level*45)+
+
+                " -24 40Z"
+
+            );
+
+        }else if(angry){
+
+            mouth.setAttribute(
+
+                "d",
+
+                "M-24 48 Q0 11 24 48 Q0 29 -24 48Z"
+
+            );
+
+        }else{
+
+            mouth.setAttribute(
+
+                "d",
+
+                "M-24 34 Q0 40 24 34 Q0 79 -24 34Z"
+
+            );
+
+        }
+
+        requestAnimationFrame(
+            updateFallback
+        );
+
+    }
+
+    requestAnimationFrame(
+        updateFallback
+    );
+
+}
+
+
+/* =====================================
+   START WEBSITE
+===================================== */
+
+try{
+
+    if(typeof THREE === "undefined"){
+
+        throw new Error(
+            "Three.js unavailable"
+        );
+
+    }
+
+    createMonster();
+
+}catch(error){
+
+    console.warn(error);
+
+    createFallback();
+
+}
+
+</script>
 
 </body>
 
